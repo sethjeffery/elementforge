@@ -1,0 +1,7 @@
+{
+  "name": "element-forge",
+  "private": true,
+  "dependencies": {
+    "lucide": "^1.23.0"
+  }
+}

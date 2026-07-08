@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Element Forge</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="forge-panel" aria-labelledby="game-title">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">GCSE Chemistry Remix</p>
+            <h1 id="game-title">Element Forge</h1>
+          </div>
+          <div class="top-actions">
+            <button class="hint-button icon-button" id="hint-button" type="button" aria-label="Show a hint" title="Hint">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <span>Hint</span>
+              <span class="hint-cooldown" id="hint-cooldown"></span>
+            </button>
+            <button class="icon-button" id="reset-button" type="button" aria-label="Reset progress" title="Reset">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            </button>
+          </div>
+        </header>
+
+        <section class="reaction-stage" aria-label="Reaction area">
+          <div class="beam-ring" aria-hidden="true"></div>
+          <div class="drop-zone" id="drop-zone">
+            <canvas id="particle-canvas" aria-hidden="true"></canvas>
+            <div class="slot-row">
+              <button class="reaction-slot" id="slot-a" type="button" aria-label="First selected item">
+                <span class="slot-symbol">A</span>
+                <span class="slot-name">Pick one</span>
+              </button>
+              <div class="plus-mark" aria-hidden="true">+</div>
+              <button class="reaction-slot" id="slot-b" type="button" aria-label="Second selected item">
+                <span class="slot-symbol">B</span>
+                <span class="slot-name">Pick another</span>
+              </button>
+            </div>
+            <button class="combine-button" id="combine-button" type="button">
+              <i data-lucide="atom" aria-hidden="true"></i>
+              <span>Combine</span>
+            </button>
+            <p class="reaction-message" id="reaction-message">
+              Drag two discoveries here, or tap two cards from the shelf.
+            </p>
+          </div>
+        </section>
+
+        <section class="status-strip" aria-label="Game progress">
+          <div>
+            <span class="status-value" id="discovered-count">0</span>
+            <span class="status-label">discovered</span>
+          </div>
+          <div>
+            <span class="status-value" id="reaction-count">0</span>
+            <span class="status-label">reactions</span>
+          </div>
+          <div>
+            <span class="status-value" id="category-count">0</span>
+            <span class="status-label">sets unlocked</span>
+          </div>
+        </section>
+      </section>
+
+      <aside class="notebook" aria-label="Chemistry notebook">
+        <div class="tabs" role="tablist" aria-label="Notebook views">
+          <button class="tab is-active" id="tab-elements" type="button" role="tab" aria-selected="true">
+            <i data-lucide="boxes" aria-hidden="true"></i>
+            <span>Shelf</span>
+          </button>
+          <button class="tab" id="tab-reactions" type="button" role="tab" aria-selected="false">
+            <i data-lucide="scroll-text" aria-hidden="true"></i>
+            <span>Log</span>
+          </button>
+        </div>
+
+        <section class="filter-row" aria-label="Inventory controls">
+          <label class="search-box">
+            <span class="visually-hidden">Search discoveries</span>
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input id="search-input" type="search" placeholder="Search" autocomplete="off" />
+          </label>
+          <div class="view-toggle" role="group" aria-label="Shelf view">
+            <button class="view-button is-active" id="all-view-button" type="button" aria-pressed="true">
+              <i data-lucide="layout-grid" aria-hidden="true"></i>
+              <span>All</span>
+            </button>
+            <button class="view-button" id="grouped-view-button" type="button" aria-pressed="false">
+              <i data-lucide="layers-3" aria-hidden="true"></i>
+              <span>Grouped</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="inventory-grid" id="inventory-grid" aria-label="Discovered items"></section>
+        <section class="reaction-log is-hidden" id="reaction-log" aria-label="Reaction log"></section>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="node_modules/lucide/dist/umd/lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
